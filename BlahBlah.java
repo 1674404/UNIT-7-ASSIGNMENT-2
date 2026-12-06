@@ -4,7 +4,7 @@ import java.util.TreeMap;
 
 public class BlahBlah {
     public static void main(String[] args) {
-        String fileName = "sample.txt";
+        String fileName = "test.txt";
 
         try {
             WordCounter counter = new WordCounter(fileName);
