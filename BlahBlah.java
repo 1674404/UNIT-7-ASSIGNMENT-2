@@ -1,4 +1,5 @@
 import java.io.FileNotFoundException;
+import java.util.HashMap;
 import java.util.TreeMap;
 
 public class BlahBlah {
@@ -25,6 +26,25 @@ public class BlahBlah {
             double treeTime = (end - start) / 1000000.0;
 
             System.out.printf("TreeMap time: %.3f ms%n", treeTime);
+
+            System.out.println("HashMap top five:");
+
+            start = System.nanoTime();
+
+            HashMap<String, Integer> hashCounts =
+                    new HashMap<String, Integer>();
+
+            counter.countWords(hashCounts);
+            counter.printTopFive(hashCounts);
+
+            end = System.nanoTime();
+
+            double hashTime = (end - start) / 1000000.0;
+
+            System.out.printf("HashMap time: %.3f ms%n", hashTime);
+
+            System.out.println("All word counts match: "
+                    + treeCounts.equals(hashCounts));
 
         } catch (FileNotFoundException e) {
             System.out.println("Cannot find file: " + fileName);
